@@ -1,0 +1,25 @@
+
+docker run -d --name redis-redisearch -p 6379:6379 redislabs/redisearch:latest - Deprecated
+
+docker run -d --name redisearch -p 6379:6379 redis/redis-stack-server:latest
+
+Step 1: Activate to the python environment
+Cd C:\Users\Administrator\GenAI-feature\RPS\Capstone\myenv\Scripts
+./activate
+
+Step 2: Set up the source code location
+$env:PYTHONPATH = 'C:\Users\Administrator\GenAI-feature\RPS\Capstone\cap-01'
+Set-Location -Path 'C:\Users\Administrator\GenAI-feature\RPS\Capstone\cap-01'
+pytest -q
+
+Step 3: Run the ingestion pipeline script
+python -m ingestion.run_ingest --input_dir Data\Input --output_dir Data\Output
+
+Step 4: Set up the OPEN API key
+$env:OPENAI_API_KEY = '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'
+
+Step 5: Run the Rag pipeline
+python -m rag_pipeline.build_index --chunks Data\Output\chunks.jsonl --persist_dir .chromadb
+
+Step 6: Run the app
+streamlit run app\streamlit_app.py
